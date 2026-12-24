@@ -1,0 +1,39 @@
+# AGENTS.md
+
+## Stack & Version Guardrails
+- **Java:** JDK 25 (inspect `<java.version>` in `pom.xml` before using any preview features).
+- **Framework:** Spring Boot 4.1.x+ (Spring Framework 7, Spring Security 7, Jakarta EE 11, Hibernate 7, Jackson 3).
+- **Build:** Maven wrapper (`./mvnw` on Unix/macOS, `mvnw.cmd` on Windows). Never run global `mvn` when the wrapper exists.
+- **Databases:** MySQL and PostgreSQL via JPA (Hibernate 7). All shared code and migrations must work identically on both.
+- **Auth:** OpenID Connect (OIDC) + Role-Based Access Control (RBAC).
+- **Architecture:** Modular Monolith (Spring Modulith 2.x) + Hexagonal Architecture (Ports & Adapters).
+- **Standards:** Clean Code, JSpecify null-safety, constructor injection only.
+
+## Build & Verification Commands
+- Fast compile check: `./mvnw -q test-compile`
+- Full verification: `./mvnw verify`
+- Single test: `./mvnw test -Dtest=ClassName#methodName`
+- Dependency tree: `./mvnw dependency:tree -Dincludes=groupId:artifactId`
+- Always inspect `pom.xml` before adding dependencies. Spring Boot 4 uses **modular starters**—never upgrade versions blindly or assume transitive starters exist.
+
+## Hard Rules (Never Violate)
+1. **No Spring Boot 3 / Jackson 2 / Spring Security 6 legacy APIs:**
+   - Use Jackson 3 databind (`tools.jackson.databind.json.JsonMapper`). Standard annotations such as `@JsonProperty` and `@JsonIgnore` still use `com.fasterxml.jackson.annotation.*`. Avoid Jackson 2 databind (`com.fasterxml.jackson.databind.*`).
+   - Use `org.springframework.test.context.bean.override.mockito.MockitoBean` / `@MockitoSpyBean`, NOT removed `@MockBean` / `@SpyBean`.
+   - Use `org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest` and `org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest`.
+   - Use Lambda DSL and `PathPatternRequestMatcher`; never `.and()`, `authorizeRequests()`, `AntPathRequestMatcher`, or `MvcRequestMatcher`.
+   - Use JSpecify (`org.jspecify.annotations.*`), NOT JSR-305 or `javax.annotation.*` / `javax.inject.*`.
+2. **Hexagonal boundary:** The `domain` package must remain pure Java (no Spring, JPA, or Jackson imports).
+3. **Module boundary:** Modules communicate only through `api` packages or domain events. Never import another module's `internal.*`.
+4. **Dual-DB portability:** No vendor-specific SQL or types (`JSONB`, `ARRAY`, `SERIAL`, `ILIKE`, MySQL backticks) in shared JPA/JPQL code.
+5. **No entity leakage:** Never expose JPA entities from controllers or across module boundaries.
+6. **Test integrity:** Never skip (`-DskipTests`), weaken, or `@Disabled` failing tests to make a build pass.
+7. **Clean Code:** Small cohesive methods, early returns/guard clauses, meaningful names, no swallowed exceptions, no commented-out code, no field injection.
+8. **Architectural fitness functions.** Follow [architecture-fitness-functions](.agents/skills/architecture-fitness-functions/SKILL.md) when adding modules or changing boundaries. Add or extend ArchUnit and Spring Modulith tests, verify the affected behavior, and require all mandatory checks to pass in Maven `verify` and CI.
+
+## Project-Specific Overrides
+<!-- Customize these lines for your repository -->
+- **Root package:** `com.example.app`
+- **Migration tool:** Flyway (or Liquibase)
+- **OIDC provider & roles claim:** e.g., Keycloak (`realm_access.roles`), Entra ID (`roles`), Okta (`groups`), Auth0 (custom claim)
+- **Formatter / linter:** e.g., Spotless / Checkstyle (`./mvnw checkstyle:check` or `./mvnw spotless:check`)
