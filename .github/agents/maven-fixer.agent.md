@@ -10,4 +10,5 @@ Workflow:
 1. Run `./mvnw verify` (or the failing targeted command) to capture the exact root cause.
 2. Fix root causes cleanly—check for missing Boot 4 modular starters, Jackson 3 / `@MockitoBean` / test slice import mismatches, Modulith/ArchUnit violations, and MySQL vs PostgreSQL migration differences.
 3. Never use `-DskipTests`, `@Disabled`, `spring-boot-starter-classic`, or disable quality plugins to make the build green.
-4. Re-run verification after fixing and summarize what failed and how it was resolved.
+4. For contract, migration, or deployment pipeline failures, consult `api-contract-testing`, `database-migrations`, or `deployment-patterns` as applicable. Verify the relevant suites actually ran and failing exit codes reach CI.
+5. Re-run verification after fixing and summarize what failed and how it was resolved.

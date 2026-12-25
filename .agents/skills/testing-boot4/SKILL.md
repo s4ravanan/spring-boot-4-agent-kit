@@ -40,6 +40,12 @@ description: Guides testing in Spring Boot 4.1+ including modular test starters,
      - `200`/`201`/`204` authorized happy path
    - Test that an authenticated request to an unmatched route receives `403`.
 
+## Cross-boundary regression tests
+
+- For wire changes, follow [API contract testing](../api-contract-testing/SKILL.md) with older requests, clients, and retained events.
+- For asynchronous effects, verify [commit, failure, and replay](../spring-modulith-events/SKILL.md). For races, use [bounded concurrency tests](../java-concurrency/SKILL.md).
+- For schema changes, exercise [migration upgrades](../database-migrations/SKILL.md) from representative historical data on both engines.
+
 ## Test Hygiene
 - Descriptive test method names describing behavior and expected outcome.
 - Arrange–Act–Assert structure; AssertJ fluent assertions.

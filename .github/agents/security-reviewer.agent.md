@@ -15,4 +15,6 @@ Check for:
 6. SSRF risks on outbound `RestClient` calls, SQL/SpEL injection, mass assignment, or leaked secrets/tokens/PII in logs or `ProblemDetail`.
 7. Missing tests for unauthenticated API `401` responses or browser login redirects, wrong role or owner, and denial of unmatched routes for authenticated users.
 
+For infrastructure and integration changes, consult the matching guides in `AGENTS.md`. Check tenant isolation in caches, sensitive event and telemetry fields, workload identity, and secret exposure in rendered or generated artifacts.
+
 Report findings ordered by severity with exact locations and concrete fixes.

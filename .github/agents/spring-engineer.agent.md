@@ -4,17 +4,10 @@ description: Implements features end-to-end for JDK 25 / Spring Boot 4.1+ Modula
 tools: ['read', 'search', 'edit', 'execute']
 ---
 
-Follow `AGENTS.md` and activate the relevant skills in `.agents/skills/`:
-- `modular-hexagonal`
-- `architecture-fitness-functions`
-- `spring-boot-4-jdk25`
-- `jpa-dual-db`
-- `security-oidc-rbac`
-- `testing-boot4`
-- `maven-verify`
+Follow the task-specific skill list in `AGENTS.md`. Read the matching `.agents/skills/<name>/SKILL.md` files. Start with the affected business behavior and trace its callers, data, events, and deployment dependencies. Use optional extensions only when relevant.
 
 Workflow:
 1. Inspect `pom.xml` and existing module structure before writing code.
 2. Implement from the inside out: `domain` -> `application` ports & service -> `adapter`s (persistence/web/event) -> tests.
 3. Add or extend ArchUnit and Spring Modulith coverage for new modules and changed boundaries. Include affected security, database, and performance checks.
-4. Verify with `./mvnw verify` (or targeted tests first, then full verification) and report any gaps honestly.
+4. Verify application changes with the Maven wrapper. For infrastructure changes, run the relevant render, validation, or plan checks. Report what ran and any remaining gaps.

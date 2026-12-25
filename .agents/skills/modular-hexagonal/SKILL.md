@@ -51,7 +51,10 @@ When a consuming module declares `allowedDependencies`, reference this named int
 - Prefer small single-responsibility classes and methods with guard clauses (early returns) instead of deeply nested conditionals.
 - Prefer passing explicit IDs across module boundaries rather than object references to another module's domain model.
 
-## Intra-Module Events
+## Cross-module events
+
+Define [aggregate ownership](../domain-driven-design/SKILL.md) before choosing an event boundary. Follow [Spring Modulith event delivery](../spring-modulith-events/SKILL.md) for publication, retries, idempotency, and replay.
+
 - Publish domain events from use-case services via Spring's `ApplicationEventPublisher` (or an outbound event port).
 - Consume events in another module's `adapter/in/event` with `@ApplicationModuleListener` (transactional + async-safe with Spring Modulith's event publication registry when enabled).
 

@@ -31,6 +31,17 @@
 7. **Clean Code:** Small cohesive methods, early returns/guard clauses, meaningful names, no swallowed exceptions, no commented-out code, no field injection.
 8. **Architectural fitness functions.** Follow [architecture-fitness-functions](.agents/skills/architecture-fitness-functions/SKILL.md) when adding modules or changing boundaries. Add or extend ArchUnit and Spring Modulith tests, verify the affected behavior, and require all mandatory checks to pass in Maven `verify` and CI.
 
+## Task-specific skills
+
+Select the relevant `.agents/skills/<name>/SKILL.md` for the affected behavior. Inspect the target project's dependencies and tooling before applying technology-specific guidance.
+
+- **Java and domain changes** — `java-clean-code`, `domain-driven-design`, `modular-hexagonal`, `spring-boot-4-jdk25`. Use `architecture-decision-records` for decisions with lasting trade-offs.
+- **Contracts and delivery** — `api-design`, `security-oidc-rbac`, `spring-modulith-events`, `resilience-patterns`, `java-concurrency`.
+- **Persistence** — `jpa-dual-db`, `database-migrations`, `database-performance`.
+- **Verification** — `testing-boot4`, `architecture-fitness-functions`, `maven-verify`.
+- **Operations** — `docker-patterns`, `kubernetes-springboot`, `deployment-patterns`, `observability`, `production-readiness`.
+- **Optional extensions** — `redis-patterns`, `kafka-patterns`, `helm-patterns`, `gitops-patterns`, `terraform-patterns`, `java-performance`, `api-contract-testing`. Use these when the task or existing stack calls for them.
+
 ## Project-Specific Overrides
 <!-- Customize these lines for your repository -->
 - **Root package:** `com.example.app`

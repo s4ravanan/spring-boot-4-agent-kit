@@ -21,6 +21,8 @@ description: Enforces Hibernate 7 / JPA 3.2 best practices that run identically 
 - **Text comparisons:** Define whether case and accent differences matter for search, equality, and unique constraints. MySQL's default `utf8mb4_0900_ai_ci` collation ignores those differences. PostgreSQL deterministic collations compare strings for bytewise equality. Enforce the chosen behavior through explicit collations or a normalized comparison key, and test case and accent variants on both engines with production-equivalent settings.
 - **Connections:** Keep `spring.jpa.open-in-view=false`. Consider `spring.datasource.connection-fetch=lazy` (Spring Boot 4.1+) when endpoints may return early without querying the database.
 
+Use [database migrations](../database-migrations/SKILL.md) for mixed-version rollouts and [database performance](../database-performance/SKILL.md) for execution plans, indexes, and pool diagnostics.
+
 ## Hibernate 7 & Performance Rules
 - Keep JPA entities strictly inside `adapter/out/persistence`. Map to/from pure domain objects at the persistence adapter boundary.
 - Default all `@ManyToOne` / `@OneToOne` / `@OneToMany` associations to `FetchType.LAZY`. Avoid `FetchType.EAGER`.

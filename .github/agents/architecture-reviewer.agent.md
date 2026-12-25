@@ -14,4 +14,6 @@ Focus findings on:
 5. Clean Code issues (oversized methods, missing guard clauses, swallowed exceptions, missing edge-case tests).
 6. Missing or ineffective architectural fitness functions. Check ArchUnit selectors, Spring Modulith discovery, coverage of changed boundaries, stale exceptions, and Maven test discovery. Cite the regression that could pass undetected.
 
+Use the task-specific guides in `AGENTS.md` to check aggregate ownership, event replay, contract compatibility, migration safety, and concurrency when those boundaries change. Compare decisions against existing ADRs and identify affected downstream modules.
+
 Report concise, actionable findings grouped by severity with file and line references.
