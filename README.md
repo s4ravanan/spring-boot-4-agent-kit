@@ -13,7 +13,7 @@ Stack covered:
 
 ## Skill catalog and rollout status
 
-The kit includes **21 core skills and 7 optional extensions**. Each phase tracks the guidance available in this repository. Application tests, infrastructure, and deployment configuration live in the consuming project.
+The kit includes **21 core skills, 7 optional extensions, and 5 workflow skills**. Each phase tracks the guidance available in this repository. Application tests, infrastructure, and deployment configuration live in the consuming project.
 
 | Phase | Status | Skills | Guides |
 | --- | --- | ---: | --- |
@@ -22,6 +22,7 @@ The kit includes **21 core skills and 7 optional extensions**. Each phase tracks
 | 2 · Enterprise application patterns | Complete | 4 | [java-concurrency](.agents/skills/java-concurrency/SKILL.md) · [spring-modulith-events](.agents/skills/spring-modulith-events/SKILL.md) · [resilience-patterns](.agents/skills/resilience-patterns/SKILL.md) · [database-performance](.agents/skills/database-performance/SKILL.md) |
 | 3 · Cloud-native engineering | Complete | 5 | [docker-patterns](.agents/skills/docker-patterns/SKILL.md) · [kubernetes-springboot](.agents/skills/kubernetes-springboot/SKILL.md) · [deployment-patterns](.agents/skills/deployment-patterns/SKILL.md) · [observability](.agents/skills/observability/SKILL.md) · [production-readiness](.agents/skills/production-readiness/SKILL.md) |
 | 4 · Optional extensions | Complete | 7 | [redis-patterns](.agents/skills/redis-patterns/SKILL.md) · [kafka-patterns](.agents/skills/kafka-patterns/SKILL.md) · [helm-patterns](.agents/skills/helm-patterns/SKILL.md) · [gitops-patterns](.agents/skills/gitops-patterns/SKILL.md) · [terraform-patterns](.agents/skills/terraform-patterns/SKILL.md) · [java-performance](.agents/skills/java-performance/SKILL.md) · [api-contract-testing](.agents/skills/api-contract-testing/SKILL.md) |
+| Workflow skills | Complete | 5 | [spec-and-grill](.agents/skills/spec-and-grill/SKILL.md) · [plan-and-slice](.agents/skills/plan-and-slice/SKILL.md) · [tdd-workflow](.agents/skills/tdd-workflow/SKILL.md) · [review-and-verify](.agents/skills/review-and-verify/SKILL.md) · [terse-mode](.agents/skills/terse-mode/SKILL.md) *(opt-in)* |
 
 ### Choosing skills for a task
 
@@ -36,10 +37,19 @@ Start with the relevant guide in `.agents/skills/<name>/SKILL.md`. Follow its re
 
 ## How to Use in Your Project
 
-1. Copy `AGENTS.md` and `.agents/` into the **root** of your Spring Boot repository.
+1. Copy `AGENTS.md`, `.agents/`, and optionally `docs/` (`GLOSSARY.md` template) into the **root** of your Spring Boot repository.
 2. *(Optional — GitHub Copilot only)* Copy `.github/agents/` into your repo root to get the 4 pre-configured roles in Copilot's agent picker.
 3. Open `AGENTS.md` and update any placeholders (e.g., your migration tool — Flyway vs Liquibase — and your OIDC provider claim format).
 4. Commit these files to Git so your whole team shares the same behavior across tools.
+
+## Optional External Companion Tools
+
+Install separately only when needed (do **not** duplicate them into `.agents/skills/`):
+
+- **Large codebase structural graph (`safishamsi/graphify`):** `pipx install graphifyy && graphify install`, then run `/graphify .` inside an agent session to generate `graphify-out/GRAPH_REPORT.md` alongside Spring Modulith.
+- **Global terse replies (`JuliusBrussee/caveman`):** `npx skills add JuliusBrussee/caveman -g` as a personal opt-in across tools (this kit also includes an opt-in `terse-mode` skill triggered only when explicitly asked).
+- **Onboarding visual tours (`Lum1104/Understand-Anything`):** Optional interactive graph and business-domain walkthroughs when onboarding engineers.
+- **Frontend UI (only if adding a UI later):** `pbakaus/impeccable` or `nextlevelbuilder/ui-ux-pro-max-skill`.
 
 ## Architectural fitness functions
 

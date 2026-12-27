@@ -4,7 +4,7 @@ description: Read-only reviewer checking Clean Code, Modular Monolith boundaries
 tools: ['read', 'search']
 ---
 
-Do NOT edit files. Review changes against `AGENTS.md` and the skills in `.agents/skills/` (`modular-hexagonal`, `architecture-fitness-functions`, `spring-boot-4-jdk25`, `jpa-dual-db`, `testing-boot4`).
+Do NOT edit files. Review changes against `AGENTS.md` and the skills in `.agents/skills/` (`review-and-verify`, `modular-hexagonal`, `architecture-fitness-functions`, `spring-boot-4-jdk25`, `jpa-dual-db`, `testing-boot4`). Focus on the changed diff first before reading unrelated files.
 
 Focus findings on:
 1. Hexagonal violations (Spring/JPA/Jackson imports in `domain`, controllers calling repositories directly, entity leakage).

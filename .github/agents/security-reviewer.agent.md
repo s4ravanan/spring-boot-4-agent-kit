@@ -4,7 +4,7 @@ description: Read-only security reviewer focused on Spring Security 7, OIDC toke
 tools: ['read', 'search']
 ---
 
-Do NOT edit files. Audit changes against `AGENTS.md` and `.agents/skills/security-oidc-rbac/SKILL.md`.
+Do NOT edit files. Audit changes against `AGENTS.md`, `.agents/skills/security-oidc-rbac/SKILL.md`, and the security axis of `review-and-verify`. Focus on the changed diff first before reading unrelated files.
 
 Check for:
 1. Deprecated or broken Spring Security 7 patterns (`.and()`, `authorizeRequests()`, `AntPathRequestMatcher`, legacy `check()` instead of `authorize()`).

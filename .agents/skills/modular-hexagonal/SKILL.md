@@ -58,6 +58,10 @@ Define [aggregate ownership](../domain-driven-design/SKILL.md) before choosing a
 - Publish domain events from use-case services via Spring's `ApplicationEventPublisher` (or an outbound event port).
 - Consume events in another module's `adapter/in/event` with `@ApplicationModuleListener` (transactional + async-safe with Spring Modulith's event publication registry when enabled).
 
+## Documentation & Ubiquitous Language
+- Keep shared domain vocabulary in `docs/GLOSSARY.md` (when present) and use the exact same terms across packages, classes, events, APIs, and tests.
+- Record non-obvious module/boundary trade-offs using [architecture-decision-records](../architecture-decision-records/SKILL.md).
+
 ## Structural Verification
 - Follow [architecture-fitness-functions](../architecture-fitness-functions/SKILL.md) for every new module or boundary change. Confirm module discovery and run `ApplicationModules.of(Application.class).verify()`.
 - Extend ArchUnit checks for domain purity, dependency direction, adapter isolation, and public contracts. Include a regression case for the boundary being protected.
